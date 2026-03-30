@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <h2>Book List</h2>
+
+    <a href="{% url 'add_book' %}">Add Book</a>
+
+    <br><br>
+
+
+    <form method="get">
+        <select name="status">
+            <option value="">All</option>
+            <option value="To Read">To Read</option>
+            <option value="Reading">Reading</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+    <br>
+
+    <h3>Statistics</h3>
+    <ul>
+        {% for s in stats %}
+            <li>{{ s.status }} : {{ s.count }}</li>
+        {% endfor %}
+    </ul>
+
+    <table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Rating</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.status }}</td>
+        <td>{{ book.rating }}</td>
+        <td>
+            <a href="{% url 'edit_book' book.id %}">Edit</a> |
+            <a href="{% url 'delete_book' book.id %}" onclick="return confirm('Delete this book?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+    </table>
+
+</body>
+</html>
